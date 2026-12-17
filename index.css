@@ -1,0 +1,54 @@
+:root {
+  color-scheme: light;
+  font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+  color: #152933;
+  background: #f1f5f6;
+  --teal: #155763;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+.directory { width: min(1080px, calc(100% - 48px)); margin: 0 auto; padding: 48px 0 65px; }
+
+.directory-header {
+  padding: clamp(25px, 5vw, 50px);
+  color: #f6fbff;
+  background: #143543;
+  border-top: 5px solid #398e98;
+  border-radius: 10px 10px 5px 5px;
+}
+
+h1 { margin: 0 0 .4em; font-family: Georgia, "Microsoft YaHei", serif; font-size: clamp(1.9rem, 4.8vw, 3.3rem); }
+.directory-header p { margin: 0; color: #d1e7eb; font-size: 1rem; line-height: 1.7; }
+.toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 28px 0 13px; }
+.count { color: #415861; font-size: .9rem; }
+.search { font: inherit; font-size: .94rem; border: 1px solid #acbec5; border-radius: 5px; background: #fff; color: #152933; padding: 9px 12px; width: min(100%, 320px); }
+input:focus-visible, a:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+.papers { list-style: none; padding: 0; margin: 0; display: grid; gap: 11px; }
+.papers li[hidden], #empty[hidden] { display: none; }
+.entry {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 17px;
+  text-decoration: none;
+  color: inherit;
+  border: 1px solid #d3dfe3;
+  border-radius: 6px;
+  background: white;
+  padding: 13px 20px 13px 14px;
+}
+.entry:hover { border-color: #69a0a9; }
+.thumb { aspect-ratio: 612 / 792; width: 100%; border: 1px solid #d5dfe2; object-fit: contain; background: #fff; }
+.entry h2 { margin: 0; color: #194b57; font-size: 1.08rem; line-height: 1.55; }
+.entry p { margin: 5px 0 0; color: #465862; font-family: Georgia, serif; font-size: .91rem; line-height: 1.45; }
+.page-count { color: #48626c; font-size: .84rem; white-space: nowrap; }
+#empty { color: #415861; }
+
+@media (max-width: 590px) {
+  .directory { width: calc(100% - 24px); padding-top: 18px; }
+  .entry { grid-template-columns: 40px minmax(0, 1fr); gap: 8px 12px; }
+  .thumb { grid-row: span 2; }
+  .page-count { grid-column: 2; }
+  .entry p { font-size: .84rem; }
+}
